@@ -1,39 +1,7 @@
+// app/applicants/[id]/page.tsx
+import { getAllApplicants, getApplicantById } from "@/lib/applicants";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-
-interface ApplicationSummary {
-  id: string;
-  full_name: string;
-  visa_type: string;
-}
-
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
-
-async function getAllApplicants(): Promise<ApplicationSummary[]> {
-  try {
-    const res = await fetch(`${BASE_URL}/api/applicants`, {
-      cache: "no-store",
-    });
-    if (!res.ok) return [];
-    return res.json();
-  } catch {
-    return [];
-  }
-}
-
-async function getApplicantById(
-  id: string,
-): Promise<ApplicationSummary | null> {
-  try {
-    const res = await fetch(`${BASE_URL}/api/applicants/${id}`, {
-      cache: "no-store",
-    });
-    if (!res.ok) return null;
-    return res.json();
-  } catch {
-    return null;
-  }
-}
 
 // ── Static params ─────────────────────────────────────────────────────────────
 
